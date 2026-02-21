@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MYTUBE 2.0 — Neural Social Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- BOOT SCREEN -->
+  <div id="boot-screen">
+    <div class="boot-logo">
+      <div class="mech-icon">⚙</div>
+      <h1>MYTUBE 2.0</h1>
+      <div class="boot-bar"><div class="boot-fill"></div></div>
+      <p class="boot-text">INITIALIZING NEURAL GRID...</p>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-logo">⚙ MYTUBE 2.0</span>
+        <div class="tab-switcher">
+          <button class="tab-btn active" id="login-tab">LOGIN</button>
+          <button class="tab-btn" id="signup-tab">REGISTER</button>
+        </div>
+      </div>
+      <div id="auth-error" class="auth-error hidden"></div>
+      <form id="auth-form">
+        <div class="form-group" id="email-group">
+          <label>EMAIL</label>
+          <input type="email" id="auth-email" placeholder="pilot@mytube2.io" required />
+        </div>
+        <div class="form-group">
+          <label>USERNAME</label>
+          <input type="text" id="auth-username" placeholder="MECH_PILOT_001" required />
+        </div>
+        <div class="form-group">
+          <label>PASSWORD</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6"/>
+        </div>
+        <button type="submit" class="btn-primary" id="auth-submit">DEPLOY</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">⚙</span>
+        <span class="logo-text">MYTUBE 2.0</span>
+      </div>
+      <div class="nav-items">
+        <button class="nav-btn active" data-page="feed"><span class="nav-icon">◈</span> FEED</button>
+        <button class="nav-btn" data-page="videos"><span class="nav-icon">▶</span> VIDEOS</button>
+        <button class="nav-btn" data-page="chat"><span class="nav-icon">◉</span> CHAT</button>
+        <button class="nav-btn" data-page="market"><span class="nav-icon">◆</span> MARKET</button>
+        <button class="nav-btn" data-page="servers"><span class="nav-icon">◎</span> SERVERS</button>
+        <button class="nav-btn" data-page="leaderboard"><span class="nav-icon">▲</span> LEADERBOARD</button>
+        <button class="nav-btn" data-page="profile"><span class="nav-icon">◐</span> PROFILE</button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="nav-avatar">?</div>
+        <div class="user-info">
+          <span id="nav-username">PILOT</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button id="logout-btn" title="Logout">⏻</button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- FEED PAGE -->
+      <div id="page-feed" class="page active">
+        <div class="page-header">
+          <h2>◈ NEURAL FEED</h2>
+          <button class="btn-primary" id="create-post-btn">+ NEW TRANSMISSION</button>
+        </div>
+        <div id="create-post-form" class="post-creator hidden">
+          <textarea id="post-text" placeholder="Broadcast your signal to the grid..."></textarea>
+          <div class="post-actions">
+            <label class="file-btn">📷 PHOTO <input type="file" id="post-image" accept="image/*" hidden/></label>
+            <button class="btn-primary" id="submit-post">TRANSMIT</button>
+          </div>
+          <div id="post-preview" class="hidden"></div>
+        </div>
+        <div id="feed-list" class="feed-list">
+          <div class="loading-state">SCANNING NEURAL GRID...</div>
+        </div>
+      </div>
+
+      <!-- VIDEOS PAGE -->
+      <div id="page-videos" class="page">
+        <div class="page-header">
+          <h2>▶ VIDEO ARCHIVE</h2>
+          <button class="btn-primary" id="upload-video-btn">+ UPLOAD FEED</button>
+        </div>
+        <div id="video-upload-form" class="post-creator hidden">
+          <input type="text" id="video-title" placeholder="VIDEO DESIGNATION..." />
+          <textarea id="video-desc" placeholder="Mission briefing..."></textarea>
+          <label class="file-btn large">🎬 SELECT VIDEO FILE
+            <input type="file" id="video-file" accept="video/*" hidden/>
+          </label>
+          <div id="video-filename" class="file-selected hidden"></div>
+          <div class="post-actions">
+            <label class="file-btn">🖼 THUMBNAIL <input type="file" id="video-thumb" accept="image/*" hidden/></label>
+            <button class="btn-primary" id="submit-video">UPLOAD</button>
+          </div>
+          <div id="upload-progress" class="hidden">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span id="progress-text">0%</span>
+          </div>
+        </div>
+        <div id="video-grid" class="video-grid">
+          <div class="loading-state">LOADING VIDEO ARCHIVE...</div>
+        </div>
+        <!-- Video Player Modal -->
+        <div id="video-player-modal" class="modal hidden">
+          <div class="video-player-box">
+            <div class="player-header">
+              <span id="player-title">VIDEO</span>
+              <button id="close-player">✕</button>
+            </div>
+            <video id="main-video-player" controls></video>
+            <div class="player-meta">
+              <span id="player-uploader"></span>
+              <span id="player-desc"></span>
+            </div>
+            <div id="video-comments-section">
+              <h4>TACTICAL RESPONSES</h4>
+              <div id="video-comments-list"></div>
+              <div class="comment-form">
+                <input type="text" id="video-comment-input" placeholder="Send transmission..."/>
+                <button id="send-video-comment" class="btn-primary">SEND</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT PAGE -->
+      <div id="page-chat" class="page">
+        <div class="page-header">
+          <h2>◉ COMMS CHANNEL</h2>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-sidebar">
+            <div class="chat-sidebar-header">CHANNELS</div>
+            <button class="channel-btn active" data-channel="global">🌐 GLOBAL</button>
+            <button class="channel-btn" data-channel="mech-talk">⚙ MECH-TALK</button>
+            <button class="channel-btn" data-channel="trading">◆ TRADING</button>
+            <button class="channel-btn" data-channel="off-topic">◈ OFF-TOPIC</button>
+          </div>
+          <div class="chat-main">
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Transmit message..." maxlength="500"/>
+              <label class="file-btn-sm">📷 <input type="file" id="chat-image" accept="image/*" hidden/></label>
+              <button id="send-chat" class="btn-primary">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKET PAGE -->
+      <div id="page-market" class="page">
+        <div class="page-header">
+          <h2>◆ BLACK MARKET</h2>
+          <button class="btn-primary" id="list-item-btn">+ LIST ITEM</button>
+        </div>
+        <div id="list-item-form" class="post-creator hidden">
+          <input type="text" id="item-name" placeholder="ITEM DESIGNATION..." />
+          <textarea id="item-desc" placeholder="Item specs and condition..."></textarea>
+          <input type="number" id="item-price" placeholder="PRICE (credits)" min="0" step="0.01"/>
+          <div class="post-actions">
+            <label class="file-btn">📷 ITEM PHOTO <input type="file" id="item-image" accept="image/*" hidden/></label>
+            <button class="btn-primary" id="submit-item">LIST</button>
+          </div>
+        </div>
+        <div id="market-grid" class="market-grid">
+          <div class="loading-state">SCANNING MARKET...</div>
+        </div>
+        <!-- Item Modal -->
+        <div id="item-modal" class="modal hidden">
+          <div class="modal-box item-detail-box">
+            <button class="close-modal-btn" id="close-item">✕</button>
+            <img id="item-modal-img" src="" alt=""/>
+            <h3 id="item-modal-name"></h3>
+            <p id="item-modal-desc"></p>
+            <div class="item-modal-meta">
+              <span id="item-modal-price"></span>
+              <span id="item-modal-seller"></span>
+            </div>
+            <button class="btn-primary" id="contact-seller">CONTACT SELLER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVERS PAGE -->
+      <div id="page-servers" class="page">
+        <div class="page-header">
+          <h2>◎ SERVER GRID</h2>
+          <button class="btn-primary" id="create-server-btn">+ CREATE SERVER</button>
+        </div>
+        <div id="create-server-form" class="post-creator hidden">
+          <input type="text" id="server-name" placeholder="SERVER DESIGNATION..." />
+          <textarea id="server-desc" placeholder="Server mission briefing..."></textarea>
+          <div class="post-actions">
+            <label class="file-btn">🖼 SERVER ICON <input type="file" id="server-icon" accept="image/*" hidden/></label>
+            <button class="btn-primary" id="submit-server">DEPLOY</button>
+          </div>
+        </div>
+        <div class="servers-layout">
+          <div id="servers-list" class="servers-list">
+            <div class="loading-state">DETECTING SERVERS...</div>
+          </div>
+          <div id="server-view" class="server-view hidden">
+            <div class="server-header-detail">
+              <img id="sv-icon" src="" class="sv-icon"/>
+              <div>
+                <h3 id="sv-name"></h3>
+                <p id="sv-desc"></p>
+                <span id="sv-members"></span>
+              </div>
+              <button id="join-leave-btn" class="btn-primary">JOIN</button>
+            </div>
+            <div class="server-chat-area">
+              <div id="server-messages" class="chat-messages"></div>
+              <div class="chat-input-row">
+                <input type="text" id="server-chat-input" placeholder="Transmit to server..."/>
+                <button id="send-server-chat" class="btn-primary">▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD PAGE -->
+      <div id="page-leaderboard" class="page">
+        <div class="page-header">
+          <h2>▲ DAILY LEADERBOARD</h2>
+          <span id="leaderboard-date" class="date-badge"></span>
+        </div>
+        <div class="leaderboard-info">XP earned from posts, videos, likes & comments. Resets daily at 00:00 UTC.</div>
+        <div id="leaderboard-list" class="leaderboard-list">
+          <div class="loading-state">COMPUTING RANKINGS...</div>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="page-profile" class="page">
+        <div class="profile-header-card">
+          <div class="profile-avatar-big" id="profile-avatar-display">?</div>
+          <div class="profile-info">
+            <h2 id="profile-username-display">PILOT</h2>
+            <span id="profile-joined">Joined: —</span>
+            <div class="profile-stats">
+              <div class="stat-box"><span id="stat-posts">0</span><small>POSTS</small></div>
+              <div class="stat-box"><span id="stat-videos">0</span><small>VIDEOS</small></div>
+              <div class="stat-box"><span id="stat-items">0</span><small>LISTINGS</small></div>
+              <div class="stat-box"><span id="stat-xp">0</span><small>TOTAL XP</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-tabs">
+          <button class="profile-tab active" data-ptab="my-posts">MY POSTS</button>
+          <button class="profile-tab" data-ptab="my-videos">MY VIDEOS</button>
+          <button class="profile-tab" data-ptab="my-items">MY ITEMS</button>
+        </div>
+        <div id="profile-content"></div>
+      </div>
+
+    </main>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast-container"></div>
+
+    <!-- SCANLINE OVERLAY -->
+    <div class="scanlines"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
