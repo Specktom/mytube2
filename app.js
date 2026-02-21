@@ -2,8 +2,17 @@
 // MYTUBE 2.0 — Supabase App Logic
 // ================================================================
 
+// Check config is filled in
+if (!window.SUPABASE_URL || window.SUPABASE_URL === 'YOUR_SUPABASE_PROJECT_URL') {
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('boot-screen').style.display = 'none';
+    document.body.innerHTML += '<div style="position:fixed;inset:0;background:#020408;display:flex;align-items:center;justify-content:center;font-family:monospace;color:#ff2244;font-size:1rem;text-align:center;padding:2rem;z-index:9999"><div><div style="font-size:2rem;margin-bottom:1rem">⚠</div>Supabase config not set!<br><br><span style="color:#00f5ff;font-size:0.8rem">Open supabase-config.js and replace<br>YOUR_SUPABASE_PROJECT_URL and YOUR_SUPABASE_ANON_KEY<br>with your real values from Supabase → Settings → API</span></div></div>';
+  });
+  throw new Error('Supabase config not set');
+}
+
 const { createClient } = supabase;
-const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const sb = createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
 
 // ── STATE ──
 let currentUser = null;
@@ -122,13 +131,17 @@ async function addXP(amount) {
 // ── BOOT ──
 // ================================================================
 window.addEventListener('load', () => {
+  // Hide boot screen after 2.5s no matter what
   setTimeout(() => {
     const boot = document.getElementById('boot-screen');
-    boot.classList.add('fade-out');
-    setTimeout(() => boot.style.display = 'none', 800);
-  }, 2800);
+    if (boot) {
+      boot.classList.add('fade-out');
+      setTimeout(() => { if (boot) boot.style.display = 'none'; }, 800);
+    }
+  }, 2500);
 
-  initAuth();
+  // Start auth after a short delay to let Supabase load
+  setTimeout(() => initAuth(), 500);
 });
 
 // ================================================================
